@@ -1,17 +1,40 @@
-Detection Name:
-SSH Brute Force Detection
+Detection Name: SSH Brute Force Detection
 
-Result:
-11 failed login attempts observed.
+Detection Query:
+
+index=* host=soclab
+| search "Failed password"
+| rex "from (?<src_ip>\d+\.\d+\.\d+\.\d+)"
+| stats count by src_ip
+| where count >= 5
+
+Detection Results:
 
 Source IP:
 192.168.1.167
 
-Target:
+Target Host:
 soclab
+
+Failed Login Attempts:
+11
+
+Threshold:
+5
 
 Outcome:
 Detection threshold exceeded.
 
 Alert Status:
 Triggered
+
+Analysis:
+
+Multiple failed SSH authentication attempts were observed from a single source IP address targeting the soclab server. The volume of failures exceeded the detection threshold, causing the alert to trigger.
+
+Assessment:
+
+The activity is consistent with SSH brute-force behavior and was successfully identified by the detection logic.
+
+Verdict:
+True Positive
