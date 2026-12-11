@@ -1,0 +1,17 @@
+Detection Name:
+SSH Brute Force Detection
+
+Result:
+11 failed login attempts observed.
+
+Source IP:
+192.168.1.167
+
+Target:
+soclab
+
+Outcome:
+Detection threshold exceeded.
+
+Alert Status:
+Triggered
