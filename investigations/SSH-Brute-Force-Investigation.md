@@ -1,10 +1,11 @@
+ 
 # SSH Brute Force Investigation
 
 ## Alert Summary
 
-A Splunk detection identified multiple failed SSH authentication attempts originating from the same source IP.
+A Splunk detection identified multiple failed SSH authentication attempts targeting the Linux host "soclab".
 
-## Evidence
+## Environment
 
 Source IP:
 192.168.1.167
@@ -12,33 +13,51 @@ Source IP:
 Target Host:
 soclab
 
-Observed Activity:
-11 failed authentication attempts.
+Target IP:
+192.168.1.131
 
-## Analysis
+## Investigation
 
-The activity originated from a single source system and repeatedly attempted authentication against the SSH service.
+A review of Linux authentication logs revealed repeated failed login attempts originating from the same source system.
 
-The detection threshold was exceeded, causing the alert to trigger.
+The failed login count exceeded the configured detection threshold of five events.
 
-## Assessment
+The activity was detected through Splunk analysis of SSH authentication logs forwarded by the Splunk Universal Forwarder.
 
-The observed pattern is consistent with SSH brute-force activity.
+## Findings
+
+- 11 failed SSH login attempts observed
+- Single source IP involved
+- Detection threshold exceeded
+- Alert triggered successfully
+
+## Impact Assessment
+
+The observed pattern is consistent with SSH brute-force activity against a Linux server.
 
 ## Verdict
 
 True Positive
 
-## Recommended Actions
 
-- Review source system activity
-- Monitor for successful authentication attempts
-- Restrict SSH access where appropriate
-- Implement account lockout controls
+## Reasoning
+The activity was intentionally generated within a controlled home-lab environment for detection testing purposes. Although the observed pattern is consistent with SSH brute-force behavior, the source system, target system, and activity were authorized and performed by the analyst as part of a security monitoring exercise. 
+
+## Action Taken
+Detection logic validated successfully. No containment or remediation actions required.
+
+
+## Recommendations
+
+- Monitor source system activity
+- Review successful SSH logins
+- Implement account lockout policies
+- Restrict SSH access where possible
 
 ## Skills Demonstrated
 
-- Alert Triage
 - Linux Log Analysis
-- Splunk Investigation
-- Detection Validation
+- Splunk SPL
+- Detection Engineering
+- Alert Triage
+- Security Monitoring
